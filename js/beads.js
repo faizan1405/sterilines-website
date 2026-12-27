@@ -46,11 +46,11 @@ const b = RANGES.map((r, i) => ({ x: Math.cos(i) * .3, y: Math.sin(i * 2) * .3, 
 let sel = 0, W = 1, H = 1, seen = false, last = 0, T = 0, mouse = null, light = [-.42, .5], lt = [-.42, .5];
 
 function target(i) {                           // units: 1 = shorter side, origin centre, y up
-  const s = Math.min(W, H), hw = W / s / 2, hh = H / s / 2, tall = W < 900;
-  const cx = tall ? 0 : hw * .31, cy = tall ? hh * .137 : -.02, R = tall ? (H < 740 ? .185 : .205) : .275;
+  const s = Math.min(W, H), hw = W / s / 2, hh = H / s / 2, tall = W <= 900 && W < H * 1.2, z = Math.max(.6, Math.min(1, hw / .8));
+  const cx = tall ? 0 : hw * (z < 1 ? .36 : .31), cy = tall ? hh * .137 : -.02, R = tall ? (H < 740 ? .185 : .205) : .275 * z;
   if (i === sel) return [cx, cy, R];
-  const k = (i - sel + N) % N - 1, a = (tall ? 2.75 : 2.3) - k * (Math.PI * 2 / 5) , orb = tall ? (H < 740 ? .325 : .37) : .425;
-  return [cx + Math.cos(a + T * .05) * orb * (tall ? 1.0 : 1.12), cy + Math.sin(a + T * .05) * orb * .92, (tall ? .055 : .068) + .012 * ((i * 37) % 3)];
+  const k = (i - sel + N) % N - 1, a = (tall ? 2.75 : 2.3) - k * (Math.PI * 2 / 5) , orb = tall ? (H < 740 ? .325 : .37) : .425 * z;
+  return [cx + Math.cos(a + T * .05) * orb * (tall ? 1.0 : 1.12), cy + Math.sin(a + T * .05) * orb * .92, (tall ? .055 : .068 * z) + .012 * ((i * 37) % 3)];
 }
 let pr, U;
 function init() {
@@ -80,7 +80,7 @@ function draw(now) {
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   const s = Math.min(W, H), o = b[sel];
   label.style.transform = `translate(${W / 2 + o.x * s}px,${H / 2 - o.y * s}px) translate(-50%,-50%)`;
-  label.style.fontSize = Math.min(o.r * s * 2 * 1.36 / RANGES[sel].name.length, o.r * s * .46) + "px";
+  label.style.fontSize = Math.min(o.r * s * 2 * 1.56 / RANGES[sel].name.length, o.r * s * .54) + "px";
   requestAnimationFrame(draw);
 }
 const unit = e => { const r = stage.getBoundingClientRect(), s = Math.min(W, H); return [(e.clientX - r.left - W / 2) / s, -(e.clientY - r.top - H / 2) / s]; };

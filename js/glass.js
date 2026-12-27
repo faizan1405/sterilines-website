@@ -29,7 +29,7 @@ void main(){
  foggy+=(d1.z*(d1.y*.05)+d2.z*(d2.y*.03));
  foggy*=1.-.018*hash(v*res);
  /* keep the area under the headline calm on tall screens */
- float vl=veil>.5?smoothstep(.42,.53,v.y):smoothstep(.62,.40,v.x)*.8;
+ float vl=veil>.05?smoothstep(veil-.12,veil-.01,v.y):smoothstep(.62,.40,v.x)*.8;
  clear=mix(clear,mix(soft,vec3(.95,.96,.977),.74),vl);
  vec3 c=mix(clear,foggy,fog);
  float lit=dot(normalize(g+1e-5),normalize(vec2(-.5,.8)));
@@ -62,17 +62,19 @@ function start(image) {
   tex(0, image); tex(1, soft); tex(2, mask);
   gl.uniform1i(U("img"), 0); gl.uniform1i(U("blr"), 1); gl.uniform1i(U("msk"), 2);
 
-  let W, H, tall;
+  let W, H, tall, part = .54;
+  const copy = hero.querySelector(".hero-copy");
   function size() {
-    W = hero.clientWidth; H = hero.clientHeight; tall = W < 900;
+    W = hero.clientWidth; H = hero.clientHeight; tall = W <= 900 && W < H * 1.2;
+    if (tall) part = Math.max(.34, Math.min(.6, 1 - (copy.offsetTop + copy.offsetHeight + 6) / H));   // room starts just under the buttons
     const d = Math.min(devicePixelRatio || 1, 1.5);
     cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height);
     const ia = image.naturalWidth / image.naturalHeight, a = W / H;
     let sx = 1, sy = 1; if (a < ia) sx = a / ia; else sy = ia / a;
     if (tall) {                                // phones: the room fills the lower part, the headline sits on fog above it
-      const part = .54; sx = Math.min(1, a / part / ia); gl.uniform4f(U("fit"), (1 - sx) * .97, 0, sx, 1 / part);
+      sx = Math.min(1, a / part / ia); gl.uniform4f(U("fit"), (1 - sx) * .97, 0, sx, 1 / part);
     } else gl.uniform4f(U("fit"), (1 - sx) * .7, (1 - sy) * .5, sx, sy);
-    gl.uniform2f(U("res"), cv.width, cv.height); gl.uniform1f(U("veil"), tall ? 1 : 0);
+    gl.uniform2f(U("res"), cv.width, cv.height); gl.uniform1f(U("veil"), tall ? part : 0);
   }
   size(); addEventListener("resize", size);
 
@@ -94,7 +96,8 @@ function start(image) {
   const wide = [[1.22, .25], [.98, .25], [.78, .25], [.65, .285], [.605, .39], [.65, .5], [.76, .54], [.87, .545], [.955, .59], [.985, .69], [.94, .8], [.83, .84], [.72, .845], [.62, .9], [.58, 1.06], [.57, 1.36]];
   const slim = [[1.5, .61], [1.0, .61], [.6, .61], [.32, .635], [.2, .735], [.32, .84], [.6, .865], [1.0, .865], [1.7, .865]];
   function plan(flip) {                        // Catmull-Rom, then even spacing so the speed is steady
-    const p = (tall ? slim : wide).map(([x, y]) => [x * W, (flip ? (tall ? 1.475 : 1.09) - y : y) * H]), raw = [];
+    const fit = y => tall ? 1 - part + (y - .46) / .54 * part : y;
+    const p = (tall ? slim : wide).map(([x, y]) => [x * W, fit(flip ? (tall ? 1.475 : 1.09) - y : y) * H]), raw = [];
     for (let i = 0; i < p.length - 1; i++) for (let u = 0; u < 1; u += .05) {
       const P = k => p[Math.max(0, Math.min(p.length - 1, k))], q = [P(i - 1), P(i), P(i + 1), P(i + 2)];
       raw.push([0, 1].map(k => .5 * (2 * q[1][k] + (q[2][k] - q[0][k]) * u + (2 * q[0][k] - 5 * q[1][k] + 4 * q[2][k] - q[3][k]) * u * u + (3 * q[1][k] - q[0][k] - 3 * q[2][k] + q[3][k]) * u * u * u)));
@@ -113,7 +116,7 @@ function start(image) {
   }
   /* tool drawn once to a sprite: rubber blade, steel channel, red clamp, navy handle. +x is the way it travels */
   function build() {
-    td = Math.min(devicePixelRatio || 1, 2); tool.width = W * td; tool.height = H * td; L = H * (tall ? .31 : .36);
+    td = Math.min(devicePixelRatio || 1, 2); tool.width = W * td; tool.height = H * td; L = H * (tall ? .57 * part : .36);
     const s = L / 300; kit = document.createElement("canvas"); kit.width = 300 * s * td; kit.height = (L + 20) * td;
     const k = kit.getContext("2d"); k.scale(s * td, s * td); k.translate(20, 150 + 10 / s);
     const grad = (x0, y0, x1, y1, st) => { const g = k.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, v]) => g.addColorStop(o, v)); return g; };
@@ -221,6 +224,6 @@ function start(image) {
 }
 
 if (gl) {
-  const im = new Image(); im.onload = () => { try { start(im); } catch (e) { console.warn("Glass effect off:", e); cv.remove(); hint.remove(); document.getElementById("wiper").hidden = true; } }; im.src = "assets/hero.jpg";
+  const im = new Image(); im.onload = async () => { await document.fonts?.ready; try { start(im); } catch (e) { console.warn("Glass effect off:", e); cv.remove(); hint.remove(); document.getElementById("wiper").hidden = true; } }; im.src = "assets/hero.jpg";
 } else { hint.remove(); cv.remove(); }
 }

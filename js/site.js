@@ -13,10 +13,10 @@ $("types").innerHTML = ENQUIRY_TYPES.map(t => `<button type="button" class="key"
 const press = (box, i) => box.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
 
 /* ---------- pinned scenes ---------- */
-const pins = [];
+const pins = [], flat = matchMedia("(max-height:600px)");
 function pin(sec, n, show) {
   const o = { sec, n, i: -1, p: 0, show }; pins.push(o);
-  o.go = i => { const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight; scrollTo({ top: scrollY + r.top + span * (i + .5) / n, behavior: still ? "auto" : "smooth" }); };
+  o.go = i => { if (flat.matches) { o.i = i; show(i); return; } const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight; scrollTo({ top: scrollY + r.top + span * (i + .5) / n, behavior: still ? "auto" : "smooth" }); };
   return o;
 }
 const ranges = pin($("ranges"), RANGES.length, i => {
@@ -35,9 +35,11 @@ if (window.Beads) window.Beads.onpick = i => ranges.go(i);
 const fog = document.querySelector(".fogtext"), making = $("manufacturing"), liquid = $("liquid"), can = $("can");
 const links = [...document.querySelectorAll("#nav a:not(.btn)")], areas = links.map(a => document.querySelector(a.hash));
 let mx = 0, my = 0, cx = 0, cy = 0, level = 0, spin = 0;
+const show0 = o => o.show(0);
 function onScroll() {
   $("bar").classList.toggle("solid", scrollY > innerHeight * .6);
   for (const o of pins) {
+    if (flat.matches) { if (o.i < 0) { o.i = 0; show0(o); } o.p = (o.i + .5) / o.n; continue; }
     const r = o.sec.getBoundingClientRect(); o.p = clamp(-r.top / (r.height - innerHeight));
     const i = Math.min(o.n - 1, Math.floor(o.p * o.n)); if (i !== o.i) { o.i = i; o.show(i); }
   }
