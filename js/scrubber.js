@@ -11,7 +11,6 @@
     el.setAttribute("aria-hidden", "true");
     el.innerHTML = `
       <div class="scrubber-wrap">
-        <span class="scrubber-ring"></span>
         <svg class="scrubber-svg" viewBox="0 0 36 36" fill="none">
           <defs>
             <linearGradient id="sqBlade" x1="0" y1="0" x2="1" y2="0">
