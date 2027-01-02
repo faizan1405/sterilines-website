@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Specification & True Cost-in-Use | Sterilines</title>
+<meta name="description" content="Inspect Sterilines product front and back specifications, calculate True Cost-in-Use, download Technical Data Sheet PDF, and view safety & YouTube training.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/sterilines-logo.png">
+<link rel="preload" href="assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="index.html" aria-label="Sterilines Home"><img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow"></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html#company">Company</a>
+    <a href="index.html#ranges">Ranges</a>
+    <a href="products.html" class="active-page">Products</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#manufacturing">Manufacturing</a>
+    <a class="btn btn-red" href="index.html#enquiry">Send an enquiry</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero" style="padding-bottom:32px">
+    <div class="page-hero-in">
+      <div>
+        <span class="eyebrow" id="prodCrumb">SP01 · PRO+</span>
+        <h1 id="prodTitle">Sterilines PRO+ Neutral Floor Cleaner</h1>
+      </div>
+      <div style="justify-self:end;width:100%">
+        <label for="skuPicker" style="display:block;font-weight:650;color:var(--navy);margin-bottom:8px">Switch Product SKU</label>
+        <select id="skuPicker" style="width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #cbd5e8;background:#fff;font:500 15.5px var(--text);color:var(--navy)"></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-band" style="padding-top:34px">
+    <div class="page-band-in">
+      <div class="detail-top">
+        <!-- Front / Back Product Image Stage -->
+        <div class="visual-stage">
+          <div class="view-toggle" role="group" aria-label="Product image angle">
+            <button type="button" id="btnFront" aria-pressed="true">Front View</button>
+            <button type="button" id="btnBack" aria-pressed="false">Back Label Specs</button>
+          </div>
+          <div class="visual-frame" id="visualFrame"></div>
+          <div class="prod-specs" id="packChips" style="margin-top:16px"></div>
+        </div>
+
+        <!-- Mockup-matched True Cost-in-Use Calculator -->
+        <div class="calc-card">
+          <h2>True Cost-in-Use Calculator</h2>
+          <div class="calc-meta">
+            <span id="calcDilution">Dilution Ratio: 1:100</span>
+            <span>·</span>
+            <span id="calcListPrice">List Rate: ₹2,500 / L (Demo)</span>
+          </div>
+          <label for="readyLitres" style="display:block;font-weight:600;color:var(--navy)">I need this many ready-to-use solution litres:</label>
+          <div class="calc-input-row">
+            <input id="readyLitres" type="number" min="1" step="10" value="100">
+            <span class="unit-pill">Litres</span>
+          </div>
+          <div class="cost-banner">
+            <span>Your True Cost-in-Use is:</span>
+            <strong id="costOutput">₹25.00 / Litre</strong>
+          </div>
+          <div class="calc-breakdown">
+            <div><span>Concentrate Needed</span><b id="concNeeded">1.00 Litres</b></div>
+            <div><span>Total Batch Solution Cost</span><b id="batchCost">₹2,500.00</b></div>
+          </div>
+          <p class="calc-note">Calculation based on concentrate dilution ratio and current demo list price. Final commercial rates can be configured via Admin Panel.</p>
+        </div>
+
+        <!-- Packaging Selector & Share Sidebar -->
+        <div class="pack-sidebar">
+          <label for="packSelect">Packaging Size:</label>
+          <select id="packSelect">
+            <option value="5">5 Litre Jar</option>
+            <option value="50">50 Litre Carboy (8% Bulk Savings)</option>
+            <option value="220">220 Litre Industrial Drum (15% Bulk Savings)</option>
+          </select>
+          <button type="button" class="btn btn-red" id="addEnqBtn">Add to Enquiry</button>
+          <button type="button" class="btn btn-key" id="dlTdsBtn">Download TDS (PDF)</button>
+          <div class="share-row" style="margin-top:18px" id="detailShare"></div>
+        </div>
+      </div>
+
+      <!-- 4 Product Tabs matching mockup -->
+      <div class="tabs-wrap">
+        <div class="tab-bar" role="tablist" aria-label="Product documentation">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="desc">Description</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tech">Technical Data</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="safety">Safety & Compliance</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="app">Application & Training</button>
+        </div>
+        <div class="tab-panel" id="panel-desc" role="tabpanel"></div>
+        <div class="tab-panel" id="panel-tech" role="tabpanel" hidden></div>
+        <div class="tab-panel" id="panel-safety" role="tabpanel" hidden></div>
+        <div class="tab-panel" id="panel-app" role="tabpanel" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow" loading="lazy">
+  <p>© 2027 Sterilines Production Private Limited · Changodar, Ahmedabad</p>
+  <p class="small"><a href="index.html">Home</a> · <a href="products.html">Catalogue</a> · <a href="calculator.html">Cost Calculator</a> · <a href="blog.html">Blog</a></p>
+</footer>
+
+<a class="tray" id="tray" href="index.html#enquiry" hidden><span id="trayText"></span><b>Send enquiry</b></a>
+
+<script src="js/content.js"></script>
+<script src="js/catalog-data.js"></script>
+<script src="js/tds-pdf.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/scrubber.js"></script>
+<script>
+{
+  const S = window.SterilinesShared;
+  S.initNav(); S.syncTray();
+
+  const params = new URLSearchParams(location.search);
+  let code = params.get("code") || "SP01";
+  let p = PRODUCTS.find(x => x.code === code) || PRODUCTS[0];
+
+  const picker = document.getElementById("skuPicker");
+  picker.innerHTML = PRODUCTS.map(x => `<option value="${x.code}">${x.code} — ${x.name} (${x.range})</option>`).join("");
+  picker.value = p.code;
+  picker.onchange = () => {
+    history.replaceState(null, "", `?code=${encodeURIComponent(picker.value)}`);
+    p = PRODUCTS.find(x => x.code === picker.value) || PRODUCTS[0];
+    renderAll();
+  };
+
+  let viewMode = "front";
+  const visualFrame = document.getElementById("visualFrame");
+  const btnFront = document.getElementById("btnFront");
+  const btnBack = document.getElementById("btnBack");
+
+  function drawVisual() {
+    btnFront.setAttribute("aria-pressed", String(viewMode === "front"));
+    btnBack.setAttribute("aria-pressed", String(viewMode === "back"));
+    if (viewMode === "front") {
+      visualFrame.innerHTML = `<img src="${p.image}" alt="${p.name} front container">`;
+    } else {
+      visualFrame.innerHTML = `
+        <div class="back-label-card">
+          <h4>${p.code} · Back Label Specifications</h4>
+          <dl>
+            <div><dt>Product Range</dt><dd>${p.range}</dd></div>
+            <div><dt>Dilution Ratio</dt><dd>${p.dilutionLabel}</dd></div>
+            <div><dt>pH (1% Sol.)</dt><dd>${p.tech.ph}</dd></div>
+            <div><dt>Specific Gravity</dt><dd>${p.tech.gravity}</dd></div>
+            <div><dt>Shelf Life</dt><dd>${p.tech.shelfLife}</dd></div>
+            <div><dt>Available Packs</dt><dd>${p.packs.join(", ")}</dd></div>
+            <div><dt>Manufactured By</dt><dd>Sterilines Production Pvt. Ltd.</dd></div>
+          </dl>
+        </div>
+      `;
+    }
+  }
+  btnFront.onclick = () => { viewMode = "front"; drawVisual(); };
+  btnBack.onclick = () => { viewMode = "back"; drawVisual(); };
+
+  const readyInput = document.getElementById("readyLitres");
+  const packSelect = document.getElementById("packSelect");
+
+  function updateCalc() {
+    const litres = Math.max(1, parseFloat(readyInput.value) || 100);
+    const packLitres = parseInt(packSelect.value, 10) || 5;
+    const packMeta = PACK_OPTIONS.find(o => o.litres === packLitres) || PACK_OPTIONS[0];
+    const effectiveRate = p.listPricePerLitre * packMeta.discount;
+    const costPerReadyLitre = effectiveRate / Math.max(1, p.dilutionParts);
+    const concLitres = litres / Math.max(1, p.dilutionParts);
+    const totalCost = costPerReadyLitre * litres;
+
+    document.getElementById("costOutput").textContent = `₹${costPerReadyLitre.toFixed(2)} / Litre`;
+    document.getElementById("concNeeded").textContent = `${concLitres.toFixed(2)} ${p.unit}s`;
+    document.getElementById("batchCost").textContent = `₹${totalCost.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return { costPerLitre: costPerReadyLitre.toFixed(2), packLabel: packMeta.label };
+  }
+
+  readyInput.oninput = updateCalc;
+  packSelect.onchange = updateCalc;
+
+  function renderTabs() {
+    document.getElementById("panel-desc").innerHTML = `
+      <h3 style="font-family:var(--show);font-size:26px;color:var(--navy);margin:0 0 12px">${p.name}</h3>
+      <p style="font-size:16.5px;margin-bottom:16px">${p.shortDesc}</p>
+      <p style="color:var(--muted)">Formulated at Sterilines Production Private Limited (Changodar, Ahmedabad) across standardised <b>5 Litre</b>, <b>50 Litre</b>, and <b>220 Litre</b> industrial packs.</p>
+    `;
+    document.getElementById("panel-tech").innerHTML = `
+      <table class="tech-table">
+        <thead>
+          <tr><th>Parameter</th><th>Specification</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Product Code & Range</b></td><td>${p.code} (${p.range})</td></tr>
+          <tr><td><b>pH Range (1% Dilution)</b></td><td>${p.tech.ph}</td></tr>
+          <tr><td><b>Specific Gravity</b></td><td>${p.tech.gravity}</td></tr>
+          <tr><td><b>Solubility</b></td><td>${p.tech.solubility}</td></tr>
+          <tr><td><b>Appearance</b></td><td>${p.tech.appearance}</td></tr>
+          <tr><td><b>Shelf Life</b></td><td>${p.tech.shelfLife}</td></tr>
+        </tbody>
+      </table>
+      <button type="button" class="btn btn-red" id="tabPdfBtn">Download Technical Data Sheet (PDF)</button>
+    `;
+    document.getElementById("tabPdfBtn").onclick = () => window.SterilinesPDF.downloadTDS(p, updateCalc());
+
+    document.getElementById("panel-safety").innerHTML = `
+      <h3 style="font-family:var(--show);font-size:24px;color:var(--navy);margin:0 0 12px">Safety, Handling & Certifications</h3>
+      <p style="margin-bottom:20px">${p.safety}</p>
+      <div class="cert-strip" style="margin-top:0">${CERTIFICATIONS.map(c => `<div class="cert-badge"><span class="cert-code">${c.title}</span><span class="cert-sub">${c.sub}</span></div>`).join("")}</div>
+    `;
+    document.getElementById("panel-app").innerHTML = `
+      <h3 style="font-family:var(--show);font-size:24px;color:var(--navy);margin:0 0 12px">Dosage & Staff Application</h3>
+      <p style="margin-bottom:18px">${p.application}</p>
+      <div class="video-box">
+        <div>
+          <h4>${p.trainingTitle}</h4>
+          <p style="color:var(--muted)">Training video walkthrough for housekeeping & dosing teams (Demo link placeholder).</p>
+        </div>
+        <a class="btn btn-red" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${p.youtubeId}">Watch Training on YouTube</a>
+      </div>
+    `;
+  }
+
+  function renderAll() {
+    document.title = `${p.code} ${p.name} | Sterilines`;
+    document.getElementById("prodCrumb").textContent = `${p.code} · ${p.range} · Category ${p.categoryCode} (${p.category})`;
+    document.getElementById("prodTitle").textContent = p.name;
+    document.getElementById("calcDilution").textContent = `Dilution Ratio: ${p.dilutionLabel}`;
+    document.getElementById("calcListPrice").textContent = `List Rate: ₹${p.listPricePerLitre.toLocaleString("en-IN")} / ${p.unit} (Demo)`;
+    document.getElementById("packChips").innerHTML = p.packs.map(pk => `<span class="spec-chip">${pk}</span>`).join("");
+
+    const itemKey = `${p.code} — ${p.name}`;
+    const addBtn = document.getElementById("addEnqBtn");
+    const syncAdd = () => {
+      const added = S.hasItem(itemKey);
+      addBtn.textContent = added ? "Added to Enquiry ✓" : "Add to Enquiry";
+    };
+    addBtn.onclick = () => { S.toggleItem(itemKey); syncAdd(); };
+    syncAdd();
+
+    document.getElementById("dlTdsBtn").onclick = () => window.SterilinesPDF.downloadTDS(p, updateCalc());
+
+    const share = S.shareLinks({ title: `${p.code}: ${p.name}`, text: `${p.shortDesc} (Dilution ${p.dilutionLabel})`, url: location.href });
+    document.getElementById("detailShare").innerHTML = `
+      <span class="share-label">Share product:</span>
+      <a class="share-btn wa" target="_blank" rel="noopener" href="${share.whatsapp}">WhatsApp</a>
+      <a class="share-btn fb" target="_blank" rel="noopener" href="${share.facebook}">Facebook</a>
+      <button type="button" class="share-btn" id="copyProdLink">Copy Link</button>
+    `;
+    document.getElementById("copyProdLink").onclick = e => share.copy(e.currentTarget);
+
+    drawVisual();
+    updateCalc();
+    renderTabs();
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.onclick = () => {
+      const t = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+      document.querySelectorAll(".tab-panel").forEach(panel => { panel.hidden = panel.id !== `panel-${t}`; });
+    };
+  });
+
+  renderAll();
+}
+</script>
+</body>
+</html>

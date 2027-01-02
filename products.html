@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Catalogue & Formula Transparency | Sterilines</title>
+<meta name="description" content="Explore Sterilines PRO+, XTRA+, ECO+, GREENCARE+, INDUSTRIAL+ and MEDIC+ prefixed products, 5L/50L/220L pack options, 18-agent formula transparency and laundry boosters.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/sterilines-logo.png">
+<link rel="preload" href="assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="index.html" aria-label="Sterilines Home"><img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow"></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html#company">Company</a>
+    <a href="index.html#ranges">Ranges</a>
+    <a href="products.html" class="active-page">Products</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#manufacturing">Manufacturing</a>
+    <a class="btn btn-red" href="index.html#enquiry">Send an enquiry</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="page-hero-in">
+      <div>
+        <span class="eyebrow">Prefixed SKU Architecture · Demo Catalogue</span>
+        <h1>Six ranges, structured by product code & job</h1>
+      </div>
+      <div>
+        <p>Filter across PRO+ (SP), XTRA+ (SX), ECO+ (SE), GREENCARE+ (SG), INDUSTRIAL+ (SI) and MEDIC+ (SM). Every product ships in standard 5 Litre, 50 Litre and 220 Litre industrial packs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-band">
+    <div class="page-band-in">
+      <div class="toolbar">
+        <div class="pill-row" id="rangeFilters" role="group" aria-label="Filter by product range"></div>
+        <div class="search-box">
+          <input id="skuSearch" type="search" placeholder="Search by code (e.g. SP01) or name" aria-label="Search products">
+        </div>
+      </div>
+      <div class="pill-row" id="catFilters" style="margin-bottom:22px" role="group" aria-label="Filter by category"></div>
+      <p class="meta-count" id="catalogMeta"></p>
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </section>
+
+  <section class="page-band tinted" id="transparency">
+    <div class="page-band-in">
+      <div class="trust-head">
+        <div>
+          <span class="eyebrow">What Is Inside? · Formula Transparency</span>
+          <h2>Every agent, its function & share across each laundry tier</h2>
+        </div>
+        <p>Representative demo formulation comparison across ECO+, XTRA+ and PRO+ 5 Litre, 50 Litre and 220 Litre packs.</p>
+      </div>
+
+      <div class="tier-cards">
+        <article class="tier-card" style="--tc:#0f7f45">
+          <h3>ECO+</h3>
+          <div class="tier-price">₹75 / L <small style="font-size:14px;color:var(--muted);font-weight:500">(Demo)</small></div>
+          <ul>
+            <li>✓ Essential daily wash cleaning</li>
+            <li>✓ Value-engineered for high volume</li>
+            <li>✓ Packs: 5 Litre · 50 Litre · 220 Litre Drum</li>
+          </ul>
+        </article>
+        <article class="tier-card" style="--tc:#1259bf">
+          <h3>XTRA+</h3>
+          <div class="tier-price">₹135 / L <small style="font-size:14px;color:var(--muted);font-weight:500">(Demo)</small></div>
+          <ul>
+            <li>✓ Enhanced cleaning & stain removal</li>
+            <li>✓ Enzyme complex & balanced fabric care</li>
+            <li>✓ Packs: 5 Litre · 50 Litre · 220 Litre Drum</li>
+          </ul>
+        </article>
+        <article class="tier-card" style="--tc:#c8101e">
+          <h3>PRO+</h3>
+          <div class="tier-price">₹385 / L <small style="font-size:14px;color:var(--muted);font-weight:500">(Demo)</small></div>
+          <ul>
+            <li>✓ Maximum professional cleaning power</li>
+            <li>✓ Tough stains, hygiene & colour guard</li>
+            <li>✓ Packs: 5 Litre · 50 Litre · 220 Litre Drum</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="matrix-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Formulation Agent</th>
+              <th>Primary Function</th>
+              <th class="eco">ECO+</th>
+              <th class="xtra">XTRA+</th>
+              <th class="pro">PRO+</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+
+      <div class="trust-head" style="margin-bottom:24px">
+        <div>
+          <span class="eyebrow">Single-Speciality Additions</span>
+          <h2>Laundry Boosters (1 Litre & 5 Litre Packs)</h2>
+        </div>
+        <a class="btn btn-red" href="calculator.html">Open Cost-in-Use Calculator</a>
+      </div>
+      <div class="boosters-grid" id="boostersGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow" loading="lazy">
+  <p>© 2027 Sterilines Production Private Limited · Changodar, Ahmedabad</p>
+  <p class="small"><a href="index.html">Home</a> · <a href="calculator.html">Cost Calculator</a> · <a href="blog.html">Blog & Media</a></p>
+</footer>
+
+<a class="tray" id="tray" href="index.html#enquiry" hidden><span id="trayText"></span><b>Send enquiry</b></a>
+
+<script src="js/content.js"></script>
+<script src="js/catalog-data.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/scrubber.js"></script>
+<script>
+{
+  const S = window.SterilinesShared;
+  S.initNav(); S.syncTray();
+
+  const ranges = ["All", ...RANGES.map(r => r.name)];
+  const cats = ["All Categories", ...new Set(PRODUCTS.map(p => `${p.categoryCode} ${p.category}`))];
+  let activeRange = new URLSearchParams(location.search).get("range") || "All";
+  if (!ranges.includes(activeRange)) activeRange = "All";
+  let activeCat = "All Categories", query = "";
+
+  const rf = document.getElementById("rangeFilters");
+  const cf = document.getElementById("catFilters");
+  const grid = document.getElementById("prodGrid");
+  const meta = document.getElementById("catalogMeta");
+
+  const drawFilters = () => {
+    rf.innerHTML = ranges.map(r => `<button type="button" class="pill" aria-pressed="${r === activeRange}" data-r="${r}">${r}</button>`).join("");
+    cf.innerHTML = cats.map(c => `<button type="button" class="pill" aria-pressed="${c === activeCat}" data-c="${c}">${c}</button>`).join("");
+  };
+
+  const drawGrid = () => {
+    const q = query.trim().toLowerCase();
+    const list = PRODUCTS.filter(p => {
+      if (activeRange !== "All" && p.range !== activeRange) return false;
+      if (activeCat !== "All Categories" && `${p.categoryCode} ${p.category}` !== activeCat) return false;
+      if (q && !(`${p.code} ${p.name} ${p.range} ${p.category} ${p.shortDesc}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    meta.textContent = `Showing ${list.length} of ${PRODUCTS.length} featured demo SKUs (architecture ready for 120+ items)`;
+
+    grid.innerHTML = list.map(p => {
+      const itemKey = `${p.code} — ${p.name}`;
+      const added = S.hasItem(itemKey);
+      const costInUse = (p.listPricePerLitre / Math.max(1, p.dilutionParts)).toFixed(2);
+      const prodUrl = new URL(`product.html?code=${encodeURIComponent(p.code)}`, location.href).href;
+      const share = S.shareLinks({ title: `${p.code}: ${p.name}`, text: `${p.shortDesc} (Dilution ${p.dilutionLabel})`, url: prodUrl });
+      return `
+        <article class="prod-card">
+          <div class="prod-top">
+            <span class="sku-badge">${p.code} · Cat ${p.categoryCode}</span>
+            <span class="range-tag" style="background:${p.color}">${p.range}</span>
+          </div>
+          <div class="prod-thumb"><img src="${p.image}" alt="${p.name}" loading="lazy"></div>
+          <span class="prod-cat">${p.category}</span>
+          <h3>${p.name}</h3>
+          <p class="prod-desc">${p.shortDesc}</p>
+          <div class="prod-specs">
+            <span class="spec-chip">Dilution: ${p.dilutionLabel}</span>
+            <span class="spec-chip">5L · 50L · 220L</span>
+            <span class="spec-chip">pH ${p.tech.ph.split(" ")[0]}</span>
+          </div>
+          <div class="prod-cost">
+            <span>True Cost-in-Use (Demo)</span>
+            <strong>₹${costInUse} / L</strong>
+          </div>
+          <div class="prod-actions">
+            <a class="btn btn-key" href="product.html?code=${encodeURIComponent(p.code)}">Details & Calc</a>
+            <button type="button" class="btn ${added ? "btn-navy" : "btn-red"}" data-add="${itemKey}">${added ? "Added ✓" : "Add to Enquiry"}</button>
+          </div>
+          <div class="share-row">
+            <span class="share-label">Share:</span>
+            <a class="share-btn wa" target="_blank" rel="noopener" href="${share.whatsapp}">WhatsApp</a>
+            <a class="share-btn fb" target="_blank" rel="noopener" href="${share.facebook}">Facebook</a>
+            <button type="button" class="share-btn" data-copy="${prodUrl}">Copy Link</button>
+          </div>
+        </article>
+      `;
+    }).join("") || `<p>No matching SKUs found. Try clearing your filter or search query.</p>`;
+  };
+
+  rf.onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; activeRange = b.dataset.r; drawFilters(); drawGrid(); };
+  cf.onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; activeCat = b.dataset.c; drawFilters(); drawGrid(); };
+  document.getElementById("skuSearch").oninput = e => { query = e.target.value; drawGrid(); };
+  grid.onclick = e => {
+    const addBtn = e.target.closest("[data-add]");
+    if (addBtn) { S.toggleItem(addBtn.dataset.add); drawGrid(); return; }
+    const copyBtn = e.target.closest("[data-copy]");
+    if (copyBtn) { S.shareLinks({ url: copyBtn.dataset.copy }).copy(copyBtn); }
+  };
+
+  document.getElementById("matrixBody").innerHTML = FORMULA_MATRIX.map(m =>
+    `<tr><td><b>${m.agent}</b></td><td>${m.fn}</td><td>${m.eco}</td><td>${m.xtra}</td><td>${m.pro}</td></tr>`
+  ).join("") + `<tr><td><b>Total Formulation</b></td><td>Complete balanced system</td><td>100%</td><td>100%</td><td>100%</td></tr>`;
+
+  document.getElementById("boostersGrid").innerHTML = BOOSTERS.map(b =>
+    `<div class="booster-card"><span>${b.code} · ${b.packs}</span><strong>${b.name}</strong><p>${b.note}</p></div>`
+  ).join("");
+
+  drawFilters(); drawGrid();
+}
+</script>
+</body>
+</html>

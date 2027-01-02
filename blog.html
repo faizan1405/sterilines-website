@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog, Media Features & Testimonials | Sterilines</title>
+<meta name="description" content="Sterilines industry insights, formulation guides, Founders India & News Nation media mentions, and verified B2B client testimonials.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/sterilines-logo.png">
+<link rel="preload" href="assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="index.html" aria-label="Sterilines Home"><img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow"></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html#company">Company</a>
+    <a href="index.html#ranges">Ranges</a>
+    <a href="products.html">Products</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="blog.html" class="active-page">Blog</a>
+    <a href="index.html#manufacturing">Manufacturing</a>
+    <a class="btn btn-red" href="index.html#enquiry">Send an enquiry</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="page-hero-in">
+      <div>
+        <span class="eyebrow">Sterilines Journal & Media</span>
+        <h1>Hygiene chemistry, dosing guides & industry trust</h1>
+      </div>
+      <div>
+        <p>Practical formulation briefings for hospitality, healthcare and laundry managers alongside Sterilines media coverage and B2B client feedback.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-band">
+    <div class="page-band-in">
+      <div class="pill-row" id="blogCats" style="margin-bottom:28px"></div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </section>
+
+  <section class="page-band tinted">
+    <div class="page-band-in">
+      <div class="trust-head">
+        <div>
+          <span class="eyebrow">Associates & Media Mentions</span>
+          <h2>Recognised & connected across industry networks</h2>
+        </div>
+      </div>
+      <div class="assoc-grid" id="blogAssoc"></div>
+
+      <div class="trust-head" style="margin-top:20px;margin-bottom:24px">
+        <div>
+          <span class="eyebrow">Client Reviews & Testimonials</span>
+          <h2>Verified operational feedback (Placeholder Reviews)</h2>
+        </div>
+      </div>
+      <div class="testi-grid" id="blogTesti"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-back" id="readerModal" hidden>
+  <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-top">
+      <span class="eyebrow" id="modalMeta" style="margin:0"></span>
+      <button type="button" class="pill" id="closeModal">Close ✕</button>
+    </div>
+    <h2 id="modalTitle"></h2>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="share-row" id="modalShare" style="margin-top:20px"></div>
+  </article>
+</div>
+
+<footer>
+  <img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow" loading="lazy">
+  <p>© 2027 Sterilines Production Private Limited · Changodar, Ahmedabad</p>
+  <p class="small"><a href="index.html">Home</a> · <a href="products.html">Catalogue</a> · <a href="calculator.html">Cost Calculator</a></p>
+</footer>
+
+<a class="tray" id="tray" href="index.html#enquiry" hidden><span id="trayText"></span><b>Send enquiry</b></a>
+
+<script src="js/content.js"></script>
+<script src="js/catalog-data.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/scrubber.js"></script>
+<script>
+{
+  const S = window.SterilinesShared;
+  S.initNav(); S.syncTray();
+
+  const cats = ["All", ...new Set(BLOG_POSTS.map(b => b.category))];
+  let activeCat = "All";
+  const catRow = document.getElementById("blogCats");
+  const grid = document.getElementById("blogGrid");
+  const modal = document.getElementById("readerModal");
+
+  function openPost(id) {
+    const post = BLOG_POSTS.find(b => b.id === id);
+    if (!post) return;
+    document.getElementById("modalMeta").textContent = `${post.category} · ${post.date} · ${post.readTime}`;
+    document.getElementById("modalTitle").textContent = post.title;
+    document.getElementById("modalBody").innerHTML = post.body.map(para => `<p>${para}</p>`).join("");
+    const postUrl = new URL(`blog.html#${post.id}`, location.href).href;
+    const share = S.shareLinks({ title: post.title, text: post.excerpt, url: postUrl });
+    document.getElementById("modalShare").innerHTML = `
+      <span class="share-label">Share article:</span>
+      <a class="share-btn wa" target="_blank" rel="noopener" href="${share.whatsapp}">WhatsApp</a>
+      <a class="share-btn fb" target="_blank" rel="noopener" href="${share.facebook}">Facebook</a>
+      <button type="button" class="share-btn" id="copyModalLink">Copy Link</button>
+    `;
+    document.getElementById("copyModalLink").onclick = e => share.copy(e.currentTarget);
+    modal.hidden = false;
+  }
+
+  document.getElementById("closeModal").onclick = () => { modal.hidden = true; };
+  modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
+  addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; });
+
+  function draw() {
+    catRow.innerHTML = cats.map(c => `<button type="button" class="pill" aria-pressed="${c === activeCat}" data-c="${c}">${c}</button>`).join("");
+    const list = BLOG_POSTS.filter(b => activeCat === "All" || b.category === activeCat);
+    grid.innerHTML = list.map(b => {
+      const postUrl = new URL(`blog.html#${b.id}`, location.href).href;
+      const share = S.shareLinks({ title: b.title, text: b.excerpt, url: postUrl });
+      return `
+        <article class="blog-card" id="${b.id}">
+          <div class="blog-meta"><span>${b.category}</span><span>·</span><span>${b.date}</span><span>·</span><span>${b.readTime}</span></div>
+          <h3>${b.title}</h3>
+          <p>${b.excerpt}</p>
+          <div class="share-row" style="border-top:0;padding-top:0;margin-bottom:14px">
+            <button type="button" class="btn btn-red" style="min-height:42px;padding:0 18px;font-size:14.5px" data-read="${b.id}">Read Article</button>
+          </div>
+          <div class="share-row">
+            <span class="share-label">Share:</span>
+            <a class="share-btn wa" target="_blank" rel="noopener" href="${share.whatsapp}">WhatsApp</a>
+            <a class="share-btn fb" target="_blank" rel="noopener" href="${share.facebook}">Facebook</a>
+            <button type="button" class="share-btn" data-copy="${postUrl}">Copy Link</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  catRow.onclick = e => { const b = e.target.closest("[data-c]"); if (b) { activeCat = b.dataset.c; draw(); } };
+  grid.onclick = e => {
+    const rb = e.target.closest("[data-read]");
+    if (rb) { openPost(rb.dataset.read); return; }
+    const cb = e.target.closest("[data-copy]");
+    if (cb) S.shareLinks({ url: cb.dataset.copy }).copy(cb);
+  };
+
+  document.getElementById("blogAssoc").innerHTML = ASSOCIATES.map(a => `<div class="assoc-card"><span class="assoc-tag">${a.badge}</span><h3>${a.name}</h3><p>${a.role}</p></div>`).join("");
+  document.getElementById("blogTesti").innerHTML = TESTIMONIALS.map(t => `<article class="testi-card"><div><div class="testi-stars">★★★★★</div><blockquote>“${t.quote}”</blockquote></div><div class="testi-meta"><b>${t.author}</b><span>${t.org}</span><span class="testi-verified">✓ ${t.verified}</span></div></article>`).join("");
+
+  draw();
+  if (location.hash.length > 1) openPost(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>True Cost-in-Use Calculator | Sterilines</title>
+<meta name="description" content="Calculate your exact ready-to-use cleaning cost per litre across Sterilines 5L, 50L and 220L packs and compare ECO+, XTRA+ and PRO+ economics.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/sterilines-logo.png">
+<link rel="preload" href="assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="index.html" aria-label="Sterilines Home"><img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow"></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="index.html#company">Company</a>
+    <a href="index.html#ranges">Ranges</a>
+    <a href="products.html">Products</a>
+    <a href="calculator.html" class="active-page">Calculator</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#manufacturing">Manufacturing</a>
+    <a class="btn btn-red" href="index.html#enquiry">Send an enquiry</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="page-hero-in">
+      <div>
+        <span class="eyebrow">Procurement & Dilution Economics</span>
+        <h1>True Cost-in-Use Calculator</h1>
+      </div>
+      <div>
+        <p>Select any formulation, container size (5 Litre, 50 Litre, or 220 Litre), and target monthly ready-to-use solution volume to estimate exact per-litre cost.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-band">
+    <div class="page-band-in">
+      <div class="detail-top" style="grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)">
+        <div class="pack-sidebar">
+          <label for="calcProd">1. Select Product SKU</label>
+          <select id="calcProd"></select>
+
+          <label for="calcPack">2. Packaging Size</label>
+          <select id="calcPack">
+            <option value="5">5 Litre Jar (Standard Rate)</option>
+            <option value="50">50 Litre Carboy (8% Bulk Savings)</option>
+            <option value="220">220 Litre Drum (15% Bulk Savings)</option>
+          </select>
+
+          <label for="calcDil">3. Dilution Ratio (1 : X Parts Water)</label>
+          <input id="calcDil" type="number" min="1" max="500" value="100" style="margin:0 0 14px;background:#fff;min-height:48px">
+
+          <label for="calcVol">4. Monthly Ready-to-Use Solution Needed (Litres)</label>
+          <input id="calcVol" type="number" min="10" step="50" value="1000" style="margin:0 0 16px;background:#fff;min-height:48px">
+
+          <button type="button" class="btn btn-red" id="calcAddEnq">Add Selected Pack to Enquiry</button>
+        </div>
+
+        <div class="calc-card">
+          <h2 id="cName">SP01 — Sterilines PRO+ Neutral Floor Cleaner</h2>
+          <div class="calc-meta">
+            <span id="cRange">Range: PRO+</span>
+            <span>·</span>
+            <span id="cDilLabel">Dilution 1:100</span>
+          </div>
+          <div class="cost-banner">
+            <span>Your True Cost-in-Use is:</span>
+            <strong id="cPerLitre">₹25.00 / Ready Litre</strong>
+          </div>
+          <div class="calc-breakdown">
+            <div><span>Concentrate Required / Month</span><b id="cConc">10.00 Litres</b></div>
+            <div><span>Estimated Monthly Chemical Spend</span><b id="cMonthly">₹25,000.00</b></div>
+            <div><span>Estimated Packs Needed</span><b id="cPacks">2 × 5 Litre Jar</b></div>
+            <div><span>Container Discount Applied</span><b id="cDisc">0%</b></div>
+          </div>
+          <div class="share-row" id="calcShare"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow" loading="lazy">
+  <p>© 2027 Sterilines Production Private Limited · Changodar, Ahmedabad</p>
+  <p class="small"><a href="index.html">Home</a> · <a href="products.html">Catalogue</a> · <a href="blog.html">Blog & Media</a></p>
+</footer>
+
+<a class="tray" id="tray" href="index.html#enquiry" hidden><span id="trayText"></span><b>Send enquiry</b></a>
+
+<script src="js/content.js"></script>
+<script src="js/catalog-data.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/scrubber.js"></script>
+<script>
+{
+  const S = window.SterilinesShared;
+  S.initNav(); S.syncTray();
+
+  const sel = document.getElementById("calcProd");
+  const packSel = document.getElementById("calcPack");
+  const dilIn = document.getElementById("calcDil");
+  const volIn = document.getElementById("calcVol");
+  const addBtn = document.getElementById("calcAddEnq");
+
+  sel.innerHTML = PRODUCTS.map(p => `<option value="${p.code}">${p.code} — ${p.name} (₹${p.listPricePerLitre}/L demo)</option>`).join("");
+
+  function compute() {
+    const p = PRODUCTS.find(x => x.code === sel.value) || PRODUCTS[0];
+    const packL = parseInt(packSel.value, 10) || 5;
+    const packMeta = PACK_OPTIONS.find(o => o.litres === packL) || PACK_OPTIONS[0];
+    const dil = Math.max(1, parseFloat(dilIn.value) || 1);
+    const vol = Math.max(1, parseFloat(volIn.value) || 100);
+
+    const effRate = p.listPricePerLitre * packMeta.discount;
+    const perLitre = effRate / dil;
+    const conc = vol / dil;
+    const monthly = perLitre * vol;
+    const packsCount = Math.max(1, Math.ceil(conc / packL));
+    const discPct = Math.round((1 - packMeta.discount) * 100);
+
+    document.getElementById("cName").textContent = `${p.code} — ${p.name}`;
+    document.getElementById("cRange").textContent = `Range: ${p.range}`;
+    document.getElementById("cDilLabel").textContent = dil === 1 ? "Ready-to-Use" : `Dilution 1:${dil}`;
+    document.getElementById("cPerLitre").textContent = `₹${perLitre.toFixed(2)} / Ready Litre`;
+    document.getElementById("cConc").textContent = `${conc.toFixed(2)} ${p.unit}s`;
+    document.getElementById("cMonthly").textContent = `₹${monthly.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    document.getElementById("cPacks").textContent = `${packsCount} × ${packMeta.label}`;
+    document.getElementById("cDisc").textContent = discPct ? `${discPct}% Bulk Tier` : "Standard 5L Rate";
+
+    const itemKey = `${p.code} — ${p.name} (${packMeta.label})`;
+    addBtn.textContent = S.hasItem(itemKey) ? "Added to Enquiry ✓" : "Add Selected Pack to Enquiry";
+    addBtn.onclick = () => { S.toggleItem(itemKey); compute(); };
+
+    const share = S.shareLinks({
+      title: `Sterilines ${p.code} Cost-in-Use Quote`,
+      text: `${p.name} at 1:${dil} dilution = ₹${perLitre.toFixed(2)}/Ready Litre (${packMeta.label})`,
+      url: location.href
+    });
+    document.getElementById("calcShare").innerHTML = `
+      <span class="share-label">Share calculation:</span>
+      <a class="share-btn wa" target="_blank" rel="noopener" href="${share.whatsapp}">WhatsApp</a>
+      <a class="share-btn fb" target="_blank" rel="noopener" href="${share.facebook}">Facebook</a>
+      <button type="button" class="share-btn" id="copyCalcBtn">Copy Link</button>
+    `;
+    document.getElementById("copyCalcBtn").onclick = e => share.copy(e.currentTarget);
+  }
+
+  sel.onchange = () => {
+    const p = PRODUCTS.find(x => x.code === sel.value) || PRODUCTS[0];
+    dilIn.value = p.dilutionParts;
+    compute();
+  };
+  packSel.onchange = compute;
+  dilIn.oninput = compute;
+  volIn.oninput = compute;
+  compute();
+}
+</script>
+</body>
+</html>

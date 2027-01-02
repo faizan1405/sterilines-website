@@ -11,18 +11,20 @@
 <link rel="preload" href="assets/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" id="bar">
-  <a class="logo" href="#top" aria-label="Sterilines, back to top"><img src="assets/sterilines-logo.png" width="300" height="156" alt="Sterilines"></a>
+  <a class="logo" href="#top" aria-label="Sterilines, back to top"><img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow"></a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     <a href="#company">Company</a>
     <a href="#ranges">Ranges</a>
-    <a href="#products">Products</a>
-    <a href="#industries">Industries</a>
+    <a href="products.html">Products</a>
+    <a href="calculator.html">Calculator</a>
+    <a href="blog.html">Blog</a>
     <a href="#manufacturing">Manufacturing</a>
     <a class="btn btn-red" href="#enquiry">Send an enquiry</a>
   </nav>
@@ -54,6 +56,7 @@
     <p>Sterilines Production Private Limited supplies commercial, institutional, industrial and consumer customers from Changodar, Ahmedabad.</p>
     <p>One corporate brand carries six product ranges, so a hotel group, a hospital and a factory can each buy at the performance level and price that suits the job.</p>
   </div>
+  <div class="cert-strip" id="certStrip" aria-label="Certifications and compliance"></div>
 </section>
 
 <div class="edge" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path/><path/></svg></div>
@@ -66,6 +69,9 @@
       <h2>Six ranges, one for every kind of job</h2>
       <ul class="range-list" id="rangeList"></ul>
       <p class="range-text" id="rangeText" aria-live="polite"></p>
+      <div class="section-actions">
+        <a class="inline-link" href="products.html">Browse full SKU catalogue →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -75,6 +81,10 @@
     <div class="formula-head">
       <h2>What one formula is doing</h2>
       <p>Take XTRA+ Laundry Liquid Detergent. Every agent in it has a job.</p>
+      <div class="section-actions">
+        <a class="inline-link" href="products.html#transparency">Compare ECO+, XTRA+ & PRO+ →</a>
+        <a class="inline-link" href="calculator.html">True Cost Calculator →</a>
+      </div>
     </div>
     <div class="can-wrap" id="canWrap">
       <div class="well"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path id="wave1"/><path id="wave2"/><g id="fizz"></g></svg></div>
@@ -92,7 +102,7 @@
 <section class="products" id="products">
   <div class="products-head">
     <h2>Press what you need, send it as one enquiry</h2>
-    <p>The portfolio covers six categories. Your selection is added to the enquiry form below.</p>
+    <p>The portfolio covers six categories. Your selection is added to the enquiry form below. Need exact dilution cost, TDS PDFs or prefixed SKUs? <a href="products.html" style="color:var(--red);font-weight:600">Explore all products</a> or run the <a href="calculator.html" style="color:var(--navy);font-weight:600">Cost-in-Use Calculator</a>.</p>
   </div>
   <div class="catalogue" id="catalogue"></div>
 </section>
@@ -120,6 +130,22 @@
       <a class="btn btn-white" href="#enquiry" data-type="Third-party manufacturing">Discuss manufacturing</a>
       <a class="btn btn-line" href="#enquiry" data-type="Distribution or export">Become a distributor</a>
     </div>
+  </div>
+</section>
+
+<section class="trust-sec" id="trust">
+  <div class="trust-in">
+    <div class="trust-head">
+      <h2>Media features, associates & client trust</h2>
+      <div>
+        <p>Recognised across industry publications and relied on by commercial housekeeping, healthcare and laundry operations.</p>
+        <div class="section-actions">
+          <a class="inline-link" href="blog.html">Read industry blog & media →</a>
+        </div>
+      </div>
+    </div>
+    <div class="assoc-grid" id="assocGrid"></div>
+    <div class="testi-grid" id="testiGrid"></div>
   </div>
 </section>
 
@@ -158,14 +184,15 @@
 </main>
 
 <footer>
-  <img src="assets/sterilines-logo.png" width="300" height="156" alt="Sterilines" loading="lazy">
-  <p>© 2026 Sterilines Production Private Limited</p>
-  <p class="small">Interior photographs are illustrative.</p>
+  <img src="assets/sterilines-logo.png" width="640" height="295" alt="Sterilines — Sterile Spaces, Better Tomorrow" loading="lazy">
+  <p>© 2027 Sterilines Production Private Limited · Changodar, Ahmedabad</p>
+  <p class="small"><a href="products.html">Catalogue</a> · <a href="calculator.html">Cost Calculator</a> · <a href="blog.html">Blog & Media</a></p>
 </footer>
 
 <a class="tray" id="tray" href="#enquiry" hidden><span id="trayText"></span><b>Send enquiry</b></a>
 
 <script src="js/content.js"></script>
+<script src="js/catalog-data.js"></script>
 <script src="js/glass.js"></script>
 <script src="js/beads.js"></script>
 <script src="js/ripple.js"></script>

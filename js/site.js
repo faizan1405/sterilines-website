@@ -10,6 +10,15 @@ $("jobTabs").innerHTML = JOBS.map((j, i) => `<li><button type="button" data-i="$
 $("catalogue").innerHTML = CATALOGUE.map(c => `<div class="cat"><h3>${c.name}</h3><div class="keys">${c.items.map(p => `<button type="button" class="key" aria-pressed="false" data-p="${p}">${p}</button>`).join("")}</div></div>`).join("");
 $("indList").innerHTML = INDUSTRIES.map((d, i) => `<li><button type="button" data-i="${i}" aria-pressed="${!i}">${d.name}<span><i>${d.text}</i></span></button></li>`).join("");
 $("types").innerHTML = ENQUIRY_TYPES.map(t => `<button type="button" class="key" aria-pressed="false" data-t="${t}">${t}</button>`).join("");
+if ($("certStrip") && typeof CERTIFICATIONS !== "undefined") {
+  $("certStrip").innerHTML = CERTIFICATIONS.map(c => `<div class="cert-badge"><span class="cert-code">${esc(c.title)}</span><span class="cert-sub">${esc(c.sub)}</span></div>`).join("");
+}
+if ($("assocGrid") && typeof ASSOCIATES !== "undefined") {
+  $("assocGrid").innerHTML = ASSOCIATES.map(a => `<div class="assoc-card"><span class="assoc-tag">${esc(a.badge)}</span><h3>${esc(a.name)}</h3><p>${esc(a.role)}</p></div>`).join("");
+}
+if ($("testiGrid") && typeof TESTIMONIALS !== "undefined") {
+  $("testiGrid").innerHTML = TESTIMONIALS.map(t => `<article class="testi-card"><div><div class="testi-stars" aria-label="${t.rating} out of 5 stars">★★★★★</div><blockquote>“${esc(t.quote)}”</blockquote></div><div class="testi-meta"><b>${esc(t.author)}</b><span>${esc(t.org)}</span><span class="testi-verified">✓ ${esc(t.verified)}</span></div></article>`).join("");
+}
 const press = (box, i) => box.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
 
 /* ---------- pinned scenes ---------- */
@@ -33,7 +42,7 @@ if (window.Beads) window.Beads.onpick = i => ranges.go(i);
 
 /* ---------- scroll and pointer ---------- */
 const fog = document.querySelector(".fogtext"), making = $("manufacturing"), liquid = $("liquid"), can = $("can");
-const links = [...document.querySelectorAll("#nav a:not(.btn)")], areas = links.map(a => document.querySelector(a.hash));
+const links = [...document.querySelectorAll("#nav a[href^='#']:not(.btn)")], areas = links.map(a => document.querySelector(a.hash));
 let mx = 0, my = 0, cx = 0, cy = 0, level = 0, spin = 0;
 const show0 = o => o.show(0);
 function onScroll() {

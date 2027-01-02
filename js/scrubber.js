@@ -1,4 +1,4 @@
-/* Custom mini T-squeegee scrubber cursor matching the Sterilines hero wiper */
+/* Custom cursor-sized Sterilines Spray Bottle cursor for fine-pointer devices */
 {
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13,62 +13,53 @@
       <div class="scrubber-wrap">
         <svg class="scrubber-svg" viewBox="0 0 36 36" fill="none">
           <defs>
-            <linearGradient id="sqBlade" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#0a1230"/>
-              <stop offset="100%" stop-color="#2b3764"/>
+            <linearGradient id="spBody" x1="12" y1="14" x2="29" y2="33" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#e8f0fc"/>
+              <stop offset="100%" stop-color="#c3d7f4"/>
             </linearGradient>
-            <linearGradient id="sqSteel" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#8b96ab"/>
-              <stop offset="28%" stop-color="#f7f9fc"/>
-              <stop offset="60%" stop-color="#c3cbd9"/>
-              <stop offset="100%" stop-color="#7d889f"/>
+            <linearGradient id="spLiquid" x1="14" y1="20" x2="28" y2="33" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2e7de9"/>
+              <stop offset="100%" stop-color="#0a1f5c"/>
             </linearGradient>
-            <linearGradient id="sqRed" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="spHead" x1="6" y1="4" x2="21" y2="14" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#f0394a"/>
-              <stop offset="35%" stop-color="#d3131f"/>
+              <stop offset="45%" stop-color="#cf1220"/>
               <stop offset="100%" stop-color="#930a14"/>
             </linearGradient>
-            <linearGradient id="sqHandle" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3f5cab"/>
-              <stop offset="30%" stop-color="#16307a"/>
-              <stop offset="75%" stop-color="#0a1f5c"/>
-              <stop offset="100%" stop-color="#061340"/>
+            <linearGradient id="spMist" x1="1" y1="2" x2="9" y2="10" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(46,125,233,0.75)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
             </linearGradient>
-            <radialGradient id="sqBub" cx="35%" cy="30%" r="65%">
-              <stop offset="0%" stop-color="rgba(255,255,255,0.85)"/>
-              <stop offset="55%" stop-color="rgba(190,215,255,0.22)"/>
-              <stop offset="85%" stop-color="rgba(255,190,215,0.38)"/>
-              <stop offset="100%" stop-color="rgba(150,205,255,0.65)"/>
-            </radialGradient>
           </defs>
-          <!-- Tilted -38deg around top-left blade tip so tip sits at cursor hotspot -->
-          <g transform="translate(4 4) rotate(32)">
-            <!-- Red flared clamp -->
-            <path d="M4.2 8.2 Q6.6 8.4 8.6 10.1 L8.6 13.9 Q6.6 15.6 4.2 15.8 Z" fill="url(#sqRed)"/>
-            <!-- Navy ergonomic handle -->
-            <rect x="8.2" y="10.2" width="17.2" height="3.6" rx="1.8" fill="url(#sqHandle)"/>
-            <!-- Specular highlight on handle -->
-            <rect x="9.2" y="10.6" width="14.2" height="0.7" rx="0.35" fill="rgba(255,255,255,0.38)"/>
-            <!-- Dark grip ribs -->
-            <rect x="17.2" y="10.3" width="0.8" height="3.4" rx="0.4" fill="rgba(3,10,40,0.52)"/>
-            <rect x="19.1" y="10.3" width="0.8" height="3.4" rx="0.4" fill="rgba(3,10,40,0.52)"/>
-            <rect x="21.0" y="10.3" width="0.8" height="3.4" rx="0.4" fill="rgba(3,10,40,0.52)"/>
-            <rect x="22.9" y="10.3" width="0.8" height="3.4" rx="0.4" fill="rgba(3,10,40,0.52)"/>
-            <!-- Red rounded end cap -->
-            <rect x="24.4" y="10.1" width="2.6" height="3.8" rx="1.3" fill="url(#sqRed)"/>
-            <!-- Dark navy rubber blade -->
-            <rect x="0.8" y="0" width="1.9" height="24" rx="0.8" fill="url(#sqBlade)"/>
-            <!-- Glossy steel channel -->
-            <rect x="2.4" y="0.4" width="2.3" height="23.2" rx="1.1" fill="url(#sqSteel)"/>
-            <!-- Delicate soap bubbles along channel -->
-            <circle cx="3.2" cy="4.2" r="1.7" fill="url(#sqBub)" stroke="rgba(255,255,255,0.75)" stroke-width="0.4"/>
-            <circle cx="3.6" cy="12.2" r="2.0" fill="url(#sqBub)" stroke="rgba(255,255,255,0.75)" stroke-width="0.4"/>
-            <circle cx="3.1" cy="19.4" r="1.5" fill="url(#sqBub)" stroke="rgba(255,255,255,0.75)" stroke-width="0.4"/>
+
+          <!-- Hover spray mist cone & droplets from top-left nozzle -->
+          <g class="spray-mist">
+            <path d="M7.5 7.5 L1.5 2.5 L0.8 6.8 Z" fill="url(#spMist)" opacity="0.65"/>
+            <circle cx="3.2" cy="3.6" r="1.1" fill="#2e7de9"/>
+            <circle cx="1.6" cy="6.2" r="0.85" fill="#cf1220"/>
+            <circle cx="5.2" cy="2.0" r="0.8" fill="#0a1f5c"/>
+            <path d="M4.2 8.2 4.6 9.5 5.9 9.9 4.6 10.3 4.2 11.6 3.8 10.3 2.5 9.9 3.8 9.5Z" fill="#2e7de9"/>
           </g>
-          <!-- Hover sparkle accents -->
-          <g class="scrubber-sparkles">
-            <path d="M27.5 3.2 28.2 5.3 30.3 6 28.2 6.7 27.5 8.8 26.8 6.7 24.7 6 26.8 5.3Z" fill="#cf1220"/>
-            <circle cx="31.2" cy="11.2" r="1.25" fill="#1f62c4"/>
+
+          <!-- Spray bottle tilted -28deg so nozzle sits right at top-left cursor hotspot -->
+          <g transform="translate(6 4) rotate(-26 12 14)">
+            <!-- Neck collar -->
+            <rect x="9.5" y="10.8" width="5.2" height="3.2" rx="1" fill="#0a1f5c"/>
+            <!-- Rounded bottle body -->
+            <path d="M9.6 13.8 C7.0 15.2 5.4 17.8 5.4 20.8 L5.4 28.4 C5.4 30.2 6.8 31.4 8.6 31.4 L15.6 31.4 C17.4 31.4 18.8 30.2 18.8 28.4 L18.8 20.8 C18.8 17.8 17.2 15.2 14.6 13.8 Z" fill="url(#spBody)" stroke="#0a1f5c" stroke-width="1.2"/>
+            <!-- Cleaning liquid inside bottle -->
+            <path d="M6.4 21.8 Q9.6 20.8 12.1 21.8 T17.8 21.6 L17.8 28.3 C17.8 29.5 16.9 30.4 15.6 30.4 L8.6 30.4 C7.3 30.4 6.4 29.5 6.4 28.3 Z" fill="url(#spLiquid)" opacity="0.92"/>
+            <!-- Specular glass shine -->
+            <path d="M7.6 17.2 C7.2 19.2 7.2 24.5 7.4 28.2" stroke="rgba(255,255,255,0.85)" stroke-width="1.15" stroke-linecap="round"/>
+            <!-- Trigger lever (animates on hover & click) -->
+            <path class="spray-trigger" d="M8.8 9.2 L5.8 11.4 C5.3 11.8 5.4 12.7 6.0 12.8 L7.4 12.9 L9.8 10.6 Z" fill="#0a1f5c"/>
+            <!-- Red sprayer head + nozzle -->
+            <path d="M5.4 5.8 L15.6 6.2 C17.0 6.3 17.8 7.5 17.6 9.0 L17.2 10.8 L9.2 10.8 L7.4 8.8 L5.2 8.6 C4.5 8.5 4.2 7.9 4.3 7.1 C4.4 6.3 4.8 5.8 5.4 5.8 Z" fill="url(#spHead)"/>
+            <!-- Nozzle tip cap -->
+            <rect x="3.5" y="5.7" width="2.2" height="3.1" rx="0.8" fill="#0a1f5c"/>
+            <!-- Tiny white highlight on sprayer head -->
+            <path d="M8.5 6.9 L14.4 7.1" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" stroke-linecap="round"/>
           </g>
         </svg>
       </div>
@@ -77,36 +68,31 @@
 
     const wrap = el.querySelector(".scrubber-wrap");
     let tx = -100, ty = -100, x = -100, y = -100, vx = 0;
-    let visible = false, raf = 0, lastBubble = 0;
+    let visible = false, raf = 0, lastMist = 0;
 
-    const INTERACTIVE = "a,button,.key,[role='button'],summary,label[for]";
-    const TEXT_INPUT = "input,textarea,select,[contenteditable='true']";
+    const INTERACTIVE = "a,button,.key,[role='button'],summary,label[for],select";
+    const TEXT_INPUT = "input:not([type='checkbox']):not([type='radio']):not([type='range']),textarea,[contenteditable='true']";
 
-    const spawnBubble = (px, py) => {
-      const b = document.createElement("span");
-      b.className = "scrubber-bubble";
-      b.style.left = px + "px";
-      b.style.top = py + "px";
-      b.style.setProperty("--bx", ((Math.random() - 0.5) * 26).toFixed(1) + "px");
-      b.style.setProperty("--by", (-10 - Math.random() * 18).toFixed(1) + "px");
-      document.body.appendChild(b);
-      b.addEventListener("animationend", () => b.remove(), { once: true });
-    };
-
-    const spawnBurst = (px, py) => {
-      const r = document.createElement("span");
-      r.className = "scrubber-burst";
-      r.style.left = px + "px";
-      r.style.top = py + "px";
-      document.body.appendChild(r);
-      r.addEventListener("animationend", () => r.remove(), { once: true });
+    const spawnMist = (px, py, count = 1) => {
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("span");
+        b.className = "scrubber-bubble";
+        b.style.left = (px + 2) + "px";
+        b.style.top = (py + 2) + "px";
+        const ang = -2.55 + (Math.random() - 0.5) * 0.95; // spray cone up-left
+        const dist = 14 + Math.random() * 18;
+        b.style.setProperty("--bx", (Math.cos(ang) * dist).toFixed(1) + "px");
+        b.style.setProperty("--by", (Math.sin(ang) * dist).toFixed(1) + "px");
+        document.body.appendChild(b);
+        b.addEventListener("animationend", () => b.remove(), { once: true });
+      }
     };
 
     function loop() {
       const dx = tx - x, dy = ty - y;
-      x += dx * 0.45;
-      y += dy * 0.45;
-      vx += (Math.max(-12, Math.min(12, dx * 0.4)) - vx) * 0.25;
+      x += dx * 0.48;
+      y += dy * 0.48;
+      vx += (Math.max(-10, Math.min(10, dx * 0.35)) - vx) * 0.25;
       el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
       if (!el.classList.contains("is-hover") && !el.classList.contains("is-down")) {
         wrap.style.transform = `translate(-4px,-4px) rotate(${vx.toFixed(2)}deg)`;
@@ -134,14 +120,12 @@
       const target = e.target;
       const isText = target && target.closest(TEXT_INPUT);
       const isHover = !isText && target && target.closest(INTERACTIVE);
-      const isHero = !isHover && !isText && target && target.closest(".hero");
       el.classList.toggle("is-text", Boolean(isText));
       el.classList.toggle("is-hover", Boolean(isHover));
-      el.classList.toggle("is-wiping", Boolean(isHero));
 
-      if (el.classList.contains("is-down") && performance.now() - lastBubble > 55) {
-        lastBubble = performance.now();
-        spawnBubble(tx + 8, ty + 10);
+      if (el.classList.contains("is-down") && performance.now() - lastMist > 65) {
+        lastMist = performance.now();
+        spawnMist(tx, ty, 2);
       }
       wake();
     }, { passive: true });
@@ -150,8 +134,7 @@
       if (e.pointerType !== "mouse") return;
       el.classList.add("is-down");
       if (!el.classList.contains("is-text")) {
-        spawnBurst(e.clientX, e.clientY);
-        spawnBubble(e.clientX + 6, e.clientY + 6);
+        spawnMist(e.clientX, e.clientY, 4);
       }
     }, { passive: true });
 
@@ -161,7 +144,7 @@
 
     document.addEventListener("pointerleave", () => {
       visible = false;
-      el.classList.remove("is-visible", "is-down", "is-hover", "is-wiping");
+      el.classList.remove("is-visible", "is-down", "is-hover");
     });
   }
 }
